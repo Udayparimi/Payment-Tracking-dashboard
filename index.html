@@ -11,8 +11,8 @@
 <body>
 
     <header>
-        <h1>💳 Payment Tracking Dashboard</h1>
-        <p>Track hotel payments and revenue in real time</p>
+        <h1>Payment ledger</h1>
+        <p>Session-only workspace · Use sample bookings. Closing this tab clears the ledger.</p>
     </header>
 
     <section class="stats">
@@ -45,15 +45,15 @@
 
         <form id="paymentForm">
 
-            <input type="number" id="paymentId" placeholder="Payment ID" required>
+            <input type="text" maxlength="32" pattern="[A-Za-z0-9_\-]+" id="paymentId" aria-label="Payment ID" placeholder="Payment ID" required>
 
-            <input type="number" id="bookingId" placeholder="Booking ID" required>
+            <input type="text" maxlength="32" pattern="[A-Za-z0-9_\-]+" id="bookingId" aria-label="Booking ID" placeholder="Booking ID" required>
 
-            <input type="number" id="amount" placeholder="Amount" required>
+            <input type="number" id="amount" min="0.01" step="0.01" aria-label="Amount" placeholder="Amount" required>
 
-            <input type="date" id="date" required>
+            <input type="date" id="date" aria-label="Payment date" required>
 
-            <select id="method" required>
+            <select id="method" aria-label="Payment method" required>
                 <option value="">Select Payment Method</option>
                 <option>UPI</option>
                 <option>Cash</option>
@@ -69,7 +69,7 @@
     </section>
     <section class="search-card">
 
-    <label>Filter by Payment Method</label>
+    <label for="filterMethod">Filter by Payment Method</label>
 
     <select id="filterMethod">
 
@@ -84,26 +84,18 @@
 
     <br><br>
 
-    <label>Search Booking ID</label>
+    <label for="search">Booking or payment ID</label>
 
     <input
         type="text"
         id="search"
-        placeholder="Search Booking ID">
+        placeholder="Booking or payment ID">
 
 </section>
 
-    <section class="search-card">
-
-        <input type="text"
-               id="search"
-               placeholder="🔍 Search Booking ID">
-
-    </section>
-
     <section class="table-card">
 
-        <h2>Payment Records</h2>
+        <h2>Payment records</h2><p id="matches" role="status"></p>
 
         <table>
 
@@ -113,7 +105,7 @@
                     <th>Booking ID</th>
                     <th>Amount</th>
                     <th>Method</th>
-                    <th>Date</th>
+                    <th>Date</th><th>Action</th>
                 </tr>
             </thead>
 
@@ -125,7 +117,7 @@
 
     </section>
     <footer>
-Built using HTML5, CSS3, JavaScript & Local Storage API
+Built using HTML5, CSS3, JavaScript & Session Storage API
 </footer>
 
     <script src="app.js"></script>

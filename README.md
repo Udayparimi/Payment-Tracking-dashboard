@@ -1,26 +1,12 @@
-# Payment Tracking Dashboard
+# Payment ledger
 
-## Problem Statement
-Hotels process multiple payment transactions daily. Managing these records manually can lead to errors and inefficient tracking. This dashboard provides a centralized system for payment management and revenue monitoring.
+Open `index.html` in a browser or run `python -m http.server 8000 --bind 127.0.0.1` in this folder. Use sample bookings only. The ledger uses tab-scoped session storage and does not read previous local-storage records.
 
-## Features
-- Add Payment
-- Delete Payment
-- Search Payment
-- Filter Payments
-- Revenue Statistics
-- Local Storage Support
+## Try the workflow
 
-## Technologies Used
-- HTML5
-- CSS3
-- JavaScript
-- Local Storage API
+1. Add two payments for the same booking using different payment methods and unique IDs.
+2. Search by booking ID and choose a method. All four summary figures should follow the visible rows.
+3. Try a duplicate payment ID. The ledger should reject it without changing the total.
+4. Clear both filters and delete a row. Confirm the count and average update.
 
-## Future Scope
-- Database Integration
-- Authentication System
-- Payment Gateway Integration
-- Analytics Dashboard
-
-
+The ledger stores amounts as integer paise and formats them in Indian rupees. Closing the tab ends the session.
