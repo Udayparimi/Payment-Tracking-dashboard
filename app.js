@@ -4,11 +4,21 @@ const field = id => document.getElementById(id);
 const ledgerKey = "booking-ledger-v1";
 const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
 let payments = [];
+let readable = true;
 try {
   const saved = JSON.parse(sessionStorage.getItem(ledgerKey) || "[]");
-  if (Array.isArray(saved)) payments = saved.filter(p => p && Number.isSafeInteger(p.cents) && p.cents > 0);
+  if (!Array.isArray(saved) || saved.some(p => !p || !Number.isSafeInteger(p.cents) || p.cents <= 0 ||
+      !["paymentId", "bookingId", "method", "date"].every(key => typeof p[key] === "string" && p[key].trim()))) {
+    throw new Error("Invalid stored record");
+  }
+  payments = saved;
 } catch {
-  field("matches").textContent = "Storage unavailable. Keep this tab open.";
+  readable = false;
+  field("paymentForm").querySelector("button").disabled = true;
+  const warning = document.createElement("p");
+  warning.setAttribute("role", "alert");
+  warning.textContent = "Saved records could not be read. Changes are disabled to protect this tab’s data.";
+  field("paymentForm").before(warning);
 }
 
 function save(next) {
@@ -56,10 +66,14 @@ function render() {
 
 field("paymentForm").addEventListener("submit", event => {
   event.preventDefault();
+  if (!readable) return;
   const value = key => field(key).value.trim();
   const cents = Math.round(Number(value("amount")) * 100);
   const paymentId = value("paymentId");
   if (!Number.isSafeInteger(cents) || cents <= 0) return alert("Enter a positive payment amount.");
+  if (!Number.isSafeInteger(payments.reduce((sum, p) => sum + p.cents, cents))) {
+    return alert("The total exceeds the supported currency range.");
+  }
   if (payments.some(p => p.paymentId.toLowerCase() === paymentId.toLowerCase())) {
     return alert("Payment ID already exists.");
   }
